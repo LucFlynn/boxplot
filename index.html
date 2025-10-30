@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoxPlot - AI Reactivation System</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(180deg, #0a2e3d 0%, #051720 100%);
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(91, 192, 190, 0.2);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    color: #5BC0BE;
+    font-size: 24px;
+}
+
+.logo-text {
+    color: #5BC0BE;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #5BC0BE;
+    text-decoration: none;
+    font-size: 14px;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+/* Hero Section */
+.hero {
+    padding: 60px 0 80px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.hero-left h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    color: #5BC0BE;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.hero-subtitle {
+    font-size: 36px;
+    line-height: 1.3;
+    color: #5BC0BE;
+    margin-bottom: 30px;
+    font-weight: normal;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #e0e0e0;
+}
+
+.hero-bullets {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.hero-bullets li {
+    padding-left: 25px;
+    margin-bottom: 12px;
+    position: relative;
+    font-size: 16px;
+    color: #e0e0e0;
+}
+
+.hero-bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #5BC0BE;
+    font-size: 20px;
+}
+
+.hero-ideal {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #e0e0e0;
+}
+
+.hero-payment {
+    font-size: 15px;
+    font-weight: bold;
+    color: #5BC0BE;
+}
+
+/* Form Container */
+.form-container {
+    background: linear-gradient(135deg, #f0f4f8 0%, #e6eef5 100%);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.form-header h3 {
+    font-size: 20px;
+    color: #0a2e3d;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    font-weight: bold;
+}
+
+.form-subhead {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.form-checks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #333;
+}
+
+.check-icon {
+    color: #5BC0BE;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Form Styling */
+.lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lead-form input,
+.lead-form select {
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    color: #333;
+    transition: border-color 0.3s;
+}
+
+.lead-form input:focus,
+.lead-form select:focus {
+    outline: none;
+    border-color: #5BC0BE;
+}
+
+.lead-form select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23333' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 35px;
+}
+
+.consent-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.consent-label {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    font-size: 11px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.consent-label input[type="checkbox"] {
+    margin-top: 2px;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+.cta-button {
+    background: #5BC0BE;
+    color: #fff;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.cta-button:hover {
+    background: #4aa9a7;
+}
+
+.legal-text {
+    font-size: 10px;
+    color: #666;
+    line-height: 1.4;
+    margin-top: 8px;
+}
+
+/* Process Flow */
+.process {
+    padding: 60px 0;
+    background: rgba(91, 192, 190, 0.05);
+}
+
+.process-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.process-step {
+    flex: 1;
+}
+
+.step-box {
+    background: #5BC0BE;
+    padding: 30px 20px;
+    border-radius: 8px;
+    text-align: center;
+    min-height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-box p {
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.arrow {
+    color: #5BC0BE;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Stats */
+.stats {
+    padding: 60px 0;
+    background: #051720;
+}
+
+.stats .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-text {
+    font-size: 16px;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+}
+
+.stat-number {
+    font-size: 56px;
+    font-weight: bold;
+    color: #5BC0BE;
+    margin-bottom: 10px;
+}
+
+.stat-source {
+    font-size: 14px;
+    color: #999;
+}
+
+/* Feels Human */
+.feels-human {
+    padding: 80px 0;
+    background: rgba(91, 192, 190, 0.05);
+}
+
+.human-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.human-image {
+    width: 300px;
+    border-radius: 8px;
+}
+
+.human-text h2 {
+    font-size: 36px;
+    color: #5BC0BE;
+    margin-bottom: 15px;
+}
+
+.human-text p {
+    font-size: 18px;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+/* CRM Section */
+.crm-section {
+    padding: 80px 0;
+    background: #051720;
+}
+
+.crm-content {
+    text-align: center;
+}
+
+.crm-content h2 {
+    font-size: 36px;
+    color: #5BC0BE;
+    margin-bottom: 15px;
+}
+
+.crm-content p {
+    font-size: 18px;
+    color: #e0e0e0;
+    margin-bottom: 30px;
+}
+
+.crm-image {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 8px;
+}
+
+/* Best For */
+.best-for {
+    padding: 80px 0;
+    background: rgba(91, 192, 190, 0.05);
+    text-align: center;
+}
+
+.best-for h2 {
+    font-size: 36px;
+    color: #5BC0BE;
+    margin-bottom: 15px;
+}
+
+.best-for-text {
+    font-size: 18px;
+    color: #e0e0e0;
+    margin-bottom: 30px;
+}
+
+.best-for-image {
+    width: 250px;
+    border-radius: 8px;
+}
+
+/* Final CTA */
+.final-cta {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.book-call-btn {
+    background: #5BC0BE;
+    color: #fff;
+    border: none;
+    padding: 18px 50px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.book-call-btn:hover {
+    background: #4aa9a7;
+}
+
+/* Footer */
+footer {
+    padding: 40px 0;
+    border-top: 1px solid rgba(91, 192, 190, 0.2);
+    background: #051720;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #5BC0BE;
+    text-decoration: none;
+    font-size: 18px;
+    transition: opacity 0.3s;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+.footer-center p {
+    color: #999;
+    font-size: 14px;
+}
+
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.badges {
+    display: flex;
+    gap: 10px;
+}
+
+.badge {
+    background: rgba(91, 192, 190, 0.2);
+    color: #5BC0BE;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.footer-links {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-links a {
+    color: #5BC0BE;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats .container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .human-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer-right {
+        align-items: center;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">[ ]</span>
+                <span class="logo-text">boxplot</span>
+            </div>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">What We Do</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Security</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-left">
+                <h1>You Already Paid<br>For These Leads.</h1>
+                <h2 class="hero-subtitle">We'll Bring Them Back!<br>You only pay when you close.</h2>
+                
+                <p class="hero-description">
+                    Our AI reactivation bot revives cold leads with personalized SMS follow-up, booking them directly into your calendar. No extra payroll. No data payroll. No wasted marketing spend.
+                </p>
+
+                <ul class="hero-bullets">
+                    <li>Zero upfront costs – pay only on sales</li>
+                    <li>Works with your existing CRM</li>
+                    <li>24/7 follow-up that feels human</li>
+                </ul>
+
+                <p class="hero-ideal">
+                    Ideal for businesses with at least 5,000 opted-in SMS contacts and an average sale value of $1,000 or more.
+                </p>
+
+                <p class="hero-payment">
+                    Only pay when you close—never for just appointments.
+                </p>
+            </div>
+
+            <div class="hero-right">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h3>See If You Qualify for Pay-on-Closed-Deals Reactivation</h3>
+                        <p class="form-subhead">We'll revive your old leads with 24/7 AI follow-up and book them directly into your calendar. You only pay us when a deal closes — never for appointments or clicks.</p>
+                        
+                        <div class="form-checks">
+                            <div class="check-item">
+                                <span class="check-icon">✓</span>
+                                <span>Zero upfront cost</span>
+                            </div>
+                            <div class="check-item">
+                                <span class="check-icon">✓</span>
+                                <span>No extra payroll</span>
+                            </div>
+                            <div class="check-item">
+                                <span class="check-icon">✓</span>
+                                <span>We plug into your existing CRM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="lead-form">
+                        <input type="text" placeholder="Full Name*" required>
+                        <input type="tel" placeholder="Phone*" required>
+                        <input type="email" placeholder="Email*" required>
+                        
+                        <select required>
+                            <option value="">How many contacts in your CRM?*</option>
+                            <option value="1000-4999">1,000–4,999</option>
+                            <option value="5000-9999">5,000–9,999</option>
+                            <option value="10000+">10,000+</option>
+                        </select>
+
+                        <select required>
+                            <option value="">What's your average sale value?*</option>
+                            <option value="under-1000">Under $1,000</option>
+                            <option value="1000-4999">$1,000–$4,999</option>
+                            <option value="5000+">$5,000+</option>
+                        </select>
+
+                        <select>
+                            <option value="">What industry are you in? (Optional)</option>
+                            <option value="plumbing-hvac">Plumbing / HVAC</option>
+                            <option value="electrical">Electrical</option>
+                            <option value="roofing">Roofing</option>
+                            <option value="remodeling">Home remodeling</option>
+                            <option value="other">Other</option>
+                        </select>
+
+                        <div class="consent-checkboxes">
+                            <label class="consent-label">
+                                <input type="checkbox" required>
+                                <span>By checking this box, I consent to receive marketing and promotional messages, including special offers, discounts, new product updates among others. Message frequency may vary. Message & Data rates may apply. Reply HELP for help or STOP to opt-out.</span>
+                            </label>
+                            
+                            <label class="consent-label">
+                                <input type="checkbox" required>
+                                <span>By checking this box, I consent to receive transactional messages related to my account, orders, or services I have requested. These messages may include appointment reminders, order confirmations, and account notifications among others. Message frequency may vary. Message & Data rates may apply. Reply HELP for help or STOP to opt out.</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="cta-button">Run My Reactivation Test ▶</button>
+                        
+                        <p class="legal-text">By submitting, you agree we may contact you about reactivation results and next steps. Message/data rates may apply. Reply STOP to opt out.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Flow -->
+    <section class="process">
+        <div class="container">
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-box">
+                        <p>Our AI reactivation bot revives cold leads with personalized SMS follow-up.</p>
+                    </div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="process-step">
+                    <div class="step-box">
+                        <p>Books them directly in your calendar.</p>
+                    </div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="process-step">
+                    <div class="step-box">
+                        <p>You only pay when you close. No extra payroll. No wasted marketing spend.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stat-item">
+                <p class="stat-text">AI-assisted sales outreach can increase leads by</p>
+                <p class="stat-number">50%</p>
+                <p class="stat-source">(SmartLead.ai)</p>
+            </div>
+            <div class="stat-item">
+                <p class="stat-text">AI-driven personalization boosts engagement by</p>
+                <p class="stat-number">35%</p>
+                <p class="stat-source">(SuperGi.com)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feels Human -->
+    <section class="feels-human">
+        <div class="container">
+            <div class="human-content">
+                <img src="https://via.placeholder.com/300x200" alt="Customer service representative" class="human-image">
+                <div class="human-text">
+                    <h2>Feels human</h2>
+                    <p>The bot responds to leads 24/7 but sounds like a human.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRM Integration -->
+    <section class="crm-section">
+        <div class="container">
+            <div class="crm-content">
+                <h2>Works with your existing CRM</h2>
+                <p>We can help you get your data together</p>
+                <img src="https://via.placeholder.com/400x250" alt="CRM workspace" class="crm-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Best For -->
+    <section class="best-for">
+        <div class="container">
+            <h2>Best for:</h2>
+            <p class="best-for-text">Businesses with 1,000+ contacts worth $1,000+ each.</p>
+            <img src="https://via.placeholder.com/250x200" alt="Workspace" class="best-for-image">
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <button class="book-call-btn">Book A Call</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <span class="logo-icon">[ ]</span>
+                        <span class="logo-text">boxplot</span>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#">f</a>
+                        <a href="#">𝕏</a>
+                        <a href="#">▶</a>
+                        <a href="#">in</a>
+                    </div>
+                </div>
+                <div class="footer-center">
+                    <p>© 2025 Boxplot</p>
+                </div>
+                <div class="footer-right">
+                    <div class="badges">
+                        <div class="badge">WBENC</div>
+                        <div class="badge">VERIFIED BUSINESS</div>
+                        <div class="badge">ASA</div>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Terms</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

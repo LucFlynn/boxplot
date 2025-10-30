@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Reactivation Test Is Starting - BoxPlot</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(180deg, #0a2e3d 0%, #051720 100%);
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(91, 192, 190, 0.2);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    color: #5BC0BE;
+    font-size: 24px;
+}
+
+.logo-text {
+    color: #5BC0BE;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #5BC0BE;
+    text-decoration: none;
+    font-size: 14px;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+/* Hero Confirmation Section */
+.hero-confirmation {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.confirmation-box {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.checkmark-icon {
+    width: 80px;
+    height: 80px;
+    background: #5BC0BE;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: #fff;
+    margin: 0 auto 30px;
+    font-weight: bold;
+}
+
+.hero-confirmation h1 {
+    font-size: 48px;
+    color: #5BC0BE;
+    margin-bottom: 20px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    color: #e0e0e0;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.next-step {
+    font-size: 18px;
+    color: #5BC0BE;
+    font-weight: bold;
+}
+
+/* Calculator Section */
+.calculator-section {
+    padding: 80px 0;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.section-title {
+    font-size: 42px;
+    color: #5BC0BE;
+    text-align: center;
+    margin-bottom: 50px;
+    font-weight: bold;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.calculator-inputs,
+.calculator-outputs {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(91, 192, 190, 0.2);
+    border-radius: 12px;
+    padding: 35px;
+}
+
+.calculator-inputs h3,
+.calculator-outputs h3 {
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.calc-description,
+.output-description {
+    font-size: 14px;
+    color: #b0b0b0;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* Quick Rates */
+.quick-rates {
+    background: rgba(91, 192, 190, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.quick-label {
+    font-size: 13px;
+    color: #e0e0e0;
+    margin-bottom: 12px;
+}
+
+.quick-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.quick-btn,
+.reset-btn {
+    padding: 10px 16px;
+    border: 1px solid #5BC0BE;
+    background: transparent;
+    color: #5BC0BE;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.quick-btn:hover,
+.reset-btn:hover {
+    background: #5BC0BE;
+    color: #fff;
+}
+
+.reset-btn {
+    border-color: #888;
+    color: #888;
+}
+
+.reset-btn:hover {
+    background: #888;
+    color: #fff;
+}
+
+/* Input Groups */
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 13px;
+    color: #b0b0b0;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(91, 192, 190, 0.3);
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #5BC0BE;
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 14px;
+    background: #5BC0BE;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-bottom: 10px;
+}
+
+.calculate-btn:hover {
+    background: #4aa9a7;
+}
+
+.calc-note {
+    font-size: 12px;
+    color: #888;
+    text-align: center;
+}
+
+/* Output Boxes */
+.output-box {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(91, 192, 190, 0.3);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.output-box.revenue {
+    border-color: #5BC0BE;
+    background: rgba(91, 192, 190, 0.1);
+}
+
+.output-label {
+    font-size: 12px;
+    color: #b0b0b0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.output-value {
+    font-size: 48px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.output-value.revenue-amount {
+    color: #5BC0BE;
+    font-size: 56px;
+}
+
+.estimates-note {
+    font-size: 11px;
+    color: #888;
+    line-height: 1.5;
+    margin-top: 25px;
+}
+
+/* Calculator Footer */
+.calculator-footer {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.footer-emphasis {
+    font-size: 20px;
+    color: #5BC0BE;
+    font-weight: bold;
+}
+
+/* Scheduler Section */
+.scheduler-section {
+    padding: 80px 0;
+    background: rgba(91, 192, 190, 0.05);
+}
+
+.scheduler-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.scheduler-left h2 {
+    font-size: 42px;
+    color: #5BC0BE;
+    margin-bottom: 20px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.scheduler-description {
+    font-size: 18px;
+    color: #e0e0e0;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: #e0e0e0;
+}
+
+.benefit-icon {
+    color: #5BC0BE;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Calendar Mockup */
+.calendar-embed-placeholder {
+    background: linear-gradient(135deg, #1a3a47 0%, #0d2530 100%);
+    border: 2px solid rgba(91, 192, 190, 0.3);
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.calendar-mockup {
+    padding: 30px;
+}
+
+.calendar-header {
+    border-bottom: 1px solid rgba(91, 192, 190, 0.2);
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.calendar-icon {
+    color: #5BC0BE;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.calendar-header h3 {
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.calendar-duration,
+.calendar-date {
+    font-size: 14px;
+    color: #b0b0b0;
+    margin-bottom: 5px;
+}
+
+.calendar-info {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.calendar-body {
+    margin-bottom: 20px;
+}
+
+.select-label {
+    font-size: 14px;
+    color: #b0b0b0;
+    margin-bottom: 15px;
+}
+
+.calendar-month {
+    font-size: 16px;
+    color: #5BC0BE;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.time-slot {
+    background: rgba(91, 192, 190, 0.1);
+    border: 1px solid rgba(91, 192, 190, 0.3);
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    color: #5BC0BE;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.time-slot:hover {
+    background: rgba(91, 192, 190, 0.2);
+    border-color: #5BC0BE;
+}
+
+.book-implementation-btn {
+    width: 100%;
+    padding: 18px;
+    background: #5BC0BE;
+    color: #fff;
+    border: none;
+    border-radius: 0 0 10px 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.book-implementation-btn:hover {
+    background: #4aa9a7;
+}
+
+/* Footer */
+footer {
+    padding: 40px 0;
+    border-top: 1px solid rgba(91, 192, 190, 0.2);
+    background: #051720;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #5BC0BE;
+    text-decoration: none;
+    font-size: 18px;
+    transition: opacity 0.3s;
+}
+
+.social-icons a:hover {
+    opacity: 0.7;
+}
+
+.footer-center p {
+    color: #999;
+    font-size: 14px;
+}
+
+.footer-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.badges {
+    display: flex;
+    gap: 10px;
+}
+
+.badge {
+    background: rgba(91, 192, 190, 0.2);
+    color: #5BC0BE;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.footer-links {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-links a {
+    color: #5BC0BE;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .scheduler-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .input-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer-right {
+        align-items: center;
+    }
+    
+    .hero-confirmation h1 {
+        font-size: 36px;
+    }
+    
+    .section-title {
+        font-size: 32px;
+    }
+    
+    .scheduler-left h2 {
+        font-size: 32px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">[ ]</span>
+                <span class="logo-text">boxplot</span>
+            </div>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">What We Do</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Security</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Confirmation Section -->
+    <section class="hero-confirmation">
+        <div class="container">
+            <div class="confirmation-box">
+                <div class="checkmark-icon">✓</div>
+                <h1>Your Reactivation Test Is Starting</h1>
+                <p class="hero-subtitle">Watch your phone — our AI will begin outreach shortly, and we'll show you what your dormant leads say when we wake them up.</p>
+                <p class="next-step">Next step: get your revenue estimate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Calculator Section -->
+    <section class="calculator-section">
+        <div class="container">
+            <h2 class="section-title">What Could Your Old Leads Be Worth?</h2>
+            
+            <div class="calculator-grid">
+                <!-- Input Side -->
+                <div class="calculator-inputs">
+                    <h3>Input Assumptions</h3>
+                    <p class="calc-description">Adjust the numbers below to mirror your database, conversions, and offer economics.</p>
+                    
+                    <div class="quick-rates">
+                        <p class="quick-label">Tap a quick rate to prefill appointment conversion:</p>
+                        <div class="quick-buttons">
+                            <button class="quick-btn" data-rate="2">Quick rate: 2%</button>
+                            <button class="quick-btn" data-rate="3">Quick rate: 3%</button>
+                            <button class="quick-btn" data-rate="5">Quick rate: 5%</button>
+                            <button class="reset-btn">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Total contacts with cell numbers</label>
+                            <input type="number" id="leadSize" value="10000" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Appointment / Response Rate (%)</label>
+                            <input type="number" id="responseRate" value="3" min="0" max="100" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Close Rate from Appointment (%)</label>
+                            <input type="number" id="closeRate" value="50" min="0" max="100" step="0.1">
+                        </div>
+                        <div class="input-group">
+                            <label>Avg sale value ($)</label>
+                            <input type="number" id="avgSale" value="2000" min="0" step="100">
+                        </div>
+                    </div>
+
+                    <button class="calculate-btn">Calculate</button>
+                    <p class="calc-note">Numbers update instantly as you type.</p>
+                </div>
+
+                <!-- Output Side -->
+                <div class="calculator-outputs">
+                    <h3>Projected Outcomes</h3>
+                    <p class="output-description">We update appointments, closed sales, and revenue in real time as you make changes.</p>
+
+                    <div class="output-box">
+                        <div class="output-label">APPOINTMENTS</div>
+                        <div class="output-value" id="appointments">300</div>
+                    </div>
+
+                    <div class="output-box">
+                        <div class="output-label">CLOSED SALES</div>
+                        <div class="output-value" id="closedSales">150</div>
+                    </div>
+
+                    <div class="output-box revenue">
+                        <div class="output-label">REVENUE</div>
+                        <div class="output-value revenue-amount" id="revenue">$300,000</div>
+                    </div>
+
+                    <p class="estimates-note">Estimates only. Actual outcomes depend on list quality, market, pricing, calendar availability, and offer.</p>
+                </div>
+            </div>
+
+            <div class="calculator-footer">
+                <p class="footer-emphasis">This is money from leads you already paid for. No new ad spend.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scheduler CTA Section -->
+    <section class="scheduler-section">
+        <div class="container">
+            <div class="scheduler-content">
+                <div class="scheduler-left">
+                    <h2>Want Us To Set This Up For You?</h2>
+                    <p class="scheduler-description">We'll walk you through connecting your CRM and getting the bot live. No cost to start. You only pay when closed deals come in.</p>
+                    
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Free CRM integration assistance</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Live bot setup & testing</span>
+                        </div>
+                        <div class="benefit-item">
+                            <span class="benefit-icon">✓</span>
+                            <span>Performance-based pricing only</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scheduler-right">
+                    <div class="calendar-embed-placeholder">
+                        <!-- In production, this would be a Calendly/Cal.com embed -->
+                        <div class="calendar-mockup">
+                            <div class="calendar-header">
+                                <div class="calendar-icon">[ ]</div>
+                                <h3>Boxplot AI Meeting (Bubble)</h3>
+                                <p class="calendar-duration">⏱ 30 min</p>
+                                <p class="calendar-date">📅 Thu, Oct 30, 2025</p>
+                                <p class="calendar-info">Thank you for contacting Boxplot. Please use the calendar to schedule a call with Bubble to discuss how we can help your organization implement AI.</p>
+                            </div>
+                            <div class="calendar-body">
+                                <p class="select-label">Select Date & Time</p>
+                                <div class="calendar-grid">
+                                    <div class="calendar-month">October 2025</div>
+                                    <div class="time-slots">
+                                        <div class="time-slot">10:00 AM</div>
+                                        <div class="time-slot">11:30 AM</div>
+                                        <div class="time-slot">12:00 PM</div>
+                                        <div class="time-slot">12:30 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="book-implementation-btn">Book My Free Implementation Call →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <span class="logo-icon">[ ]</span>
+                        <span class="logo-text">boxplot</span>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#">f</a>
+                        <a href="#">𝕏</a>
+                        <a href="#">▶</a>
+                        <a href="#">in</a>
+                    </div>
+                </div>
+                <div class="footer-center">
+                    <p>© 2025 Boxplot</p>
+                </div>
+                <div class="footer-right">
+                    <div class="badges">
+                        <div class="badge">WBENC</div>
+                        <div class="badge">VERIFIED BUSINESS</div>
+                        <div class="badge">ASA</div>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#">Terms</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+// Calculator functionality
+function calculateResults() {
+    // Get input values
+    const leadSize = parseFloat(document.getElementById('leadSize').value) || 0;
+    const responseRate = parseFloat(document.getElementById('responseRate').value) || 0;
+    const closeRate = parseFloat(document.getElementById('closeRate').value) || 0;
+    const avgSale = parseFloat(document.getElementById('avgSale').value) || 0;
+
+    // Calculate outputs
+    const appointments = Math.round(leadSize * (responseRate / 100));
+    const closedSales = Math.round(appointments * (closeRate / 100));
+    const revenue = closedSales * avgSale;
+
+    // Update display
+    document.getElementById('appointments').textContent = appointments.toLocaleString();
+    document.getElementById('closedSales').textContent = closedSales.toLocaleString();
+    document.getElementById('revenue').textContent = '$' + revenue.toLocaleString();
+}
+
+// Add event listeners to all inputs for real-time calculation
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = ['leadSize', 'responseRate', 'closeRate', 'avgSale'];
+    
+    inputs.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.addEventListener('input', calculateResults);
+        }
+    });
+
+    // Quick rate buttons
+    const quickButtons = document.querySelectorAll('.quick-btn');
+    quickButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const rate = this.getAttribute('data-rate');
+            document.getElementById('responseRate').value = rate;
+            calculateResults();
+        });
+    });
+
+    // Reset button
+    const resetBtn = document.querySelector('.reset-btn');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+            document.getElementById('leadSize').value = 10000;
+            document.getElementById('responseRate').value = 3;
+            document.getElementById('closeRate').value = 50;
+            document.getElementById('avgSale').value = 2000;
+            calculateResults();
+        });
+    }
+
+    // Calculate button (even though it's automatic, keep it functional)
+    const calcBtn = document.querySelector('.calculate-btn');
+    if (calcBtn) {
+        calcBtn.addEventListener('click', calculateResults);
+    }
+
+    // Initial calculation
+    calculateResults();
+});
+
+    </script>
+</body>
+</html>
